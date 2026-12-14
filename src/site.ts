@@ -7,29 +7,29 @@ export interface SectionMeta {
   tagClass: string;
 }
 
-/** 新建笔记项目时，先改这里，再往 src/content/notes 加 Markdown。 */
+/** 专栏的站名和分组写在这里，文章放在 src/content/notes。 */
 export const site = {
   name: '大模型数学基础',
   description:
-    '学大模型之前要先补上的数学：线性代数、微积分、概率和优化。只记模型里真正会用到的那一部分。',
+    '面向初学者的数学博客专栏：从标量、向量和矩阵开始，理解导数与基础概率。',
   author: 'Devzvn',
-  authorRole: '把大模型要用的数学写成可以回看的笔记',
+  authorRole: '把大模型用到的数学写成可以完整阅读的专栏文章',
   authorUrl: 'https://github.com/Devzvn',
   githubUrl: 'https://github.com/Devzvn/llm-math-foundations',
   /** 形如 owner/name。填写后，首页显示 Star，笔记页出现「在 GitHub 编辑」。 */
   githubRepo: 'Devzvn/llm-math-foundations',
   githubLabel: '仓库',
-  eyebrow: '学习笔记',
-  lead: '先把数学补上，再去看模型。',
-  summary: '向量、导数、概率和梯度下降。\n这些笔记只记大模型真正会用到的那一部分。',
+  eyebrow: '博客专栏',
+  lead: '从最基础的概念和计算出发，建立学习模型需要的数学基础。',
+  summary: '向量、矩阵、导数和概率。\n先打牢基础，高阶内容留到后续专栏。',
   status: '持续记录 · 从数学进入大模型',
-  formats: '线性代数、微积分、概率、优化',
+  formats: '线性代数、微积分、概率',
   routeTitle: '建议的阅读顺序',
-  routeHint: '先看这三篇，后面的笔记顺着同一条线往下补。',
-  routeFootLabel: '想自己加一篇？',
-  routeFootLink: '看笔记怎么续写',
-  directoryTitle: '笔记目录',
-  directoryHint: '按四块数学排列。新笔记放进 src/content/notes。',
+  routeHint: '第一次按顺序阅读，之后可以把每篇作为独立文章查阅。',
+  routeFootLabel: '',
+  routeFootLink: '',
+  directoryTitle: '专栏目录',
+  directoryHint: '文章按知识依赖排列，从向量和矩阵一路读到概率。',
   year: 2026,
   styleSourceName: 'Deep Agents 实战',
   styleSourceUrl: 'https://github.com/datawhalechina/deepagents-in-action',
@@ -39,7 +39,7 @@ export const sections: SectionMeta[] = [
   {
     title: '导引',
     num: 'I',
-    subtitle: '看这四块数学分别卡在模型的哪一步',
+    subtitle: '先建立线性代数、微积分与概率的基础地图',
     accent: '#1a1a2e',
     accentMuted: 'rgba(26,26,46,0.06)',
     tagClass: 'bg-ink text-white',
@@ -55,7 +55,7 @@ export const sections: SectionMeta[] = [
   {
     title: '微积分',
     num: 'III',
-    subtitle: '导数、链式法则和梯度',
+    subtitle: '导数、偏导数、梯度和链式法则',
     accent: '#2b6cb0',
     accentMuted: 'rgba(43,108,176,0.06)',
     tagClass: 'bg-accent text-white',
@@ -63,18 +63,10 @@ export const sections: SectionMeta[] = [
   {
     title: '概率',
     num: 'IV',
-    subtitle: '条件概率、softmax 和似然',
+    subtitle: '事件、期望、方差和常见分布',
     accent: '#2f6f4e',
     accentMuted: 'rgba(47,111,78,0.06)',
     tagClass: 'bg-ink text-white',
-  },
-  {
-    title: '优化',
-    num: 'V',
-    subtitle: '沿负梯度把损失降下去',
-    accent: '#7a3e5c',
-    accentMuted: 'rgba(122,62,92,0.06)',
-    tagClass: 'bg-gold text-white',
   },
 ];
 
