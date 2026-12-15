@@ -209,6 +209,23 @@ body {
   color: var(--color-ink);
 }
 
+.prose .mermaid {
+  margin: 1.5rem 0;
+  padding: 1.25rem 0.5rem;
+  overflow-x: auto;
+  text-align: center;
+  background: var(--color-paper-warm);
+  border: 1px solid var(--color-gold-pale);
+  border-radius: 0.75rem;
+}
+
+.prose .mermaid svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
 .prose .run-result {
   margin: 0 0 1.5rem;
 }

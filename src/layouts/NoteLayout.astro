@@ -110,6 +110,75 @@ const editUrl = site.githubRepo
   });
 </script>
 
+<script>
+  import mermaid from 'mermaid';
+
+  const themeVariables = {
+    light: {
+      primaryColor: '#f5ead6',
+      primaryBorderColor: '#b8860b',
+      primaryTextColor: '#1a1a2e',
+      lineColor: '#4a4a5a',
+      textColor: '#1a1a2e',
+      mainBkg: '#f5ead6',
+      nodeBorder: '#b8860b',
+      clusterBkg: '#f5f0e8',
+      clusterBorder: '#d4a853',
+      edgeLabelBackground: '#faf8f5',
+      titleColor: '#1a1a2e',
+    },
+    dark: {
+      primaryColor: '#2a2518',
+      primaryBorderColor: '#c9a227',
+      primaryTextColor: '#c9c5bf',
+      lineColor: '#8a8678',
+      textColor: '#c9c5bf',
+      mainBkg: '#2a2518',
+      nodeBorder: '#c9a227',
+      clusterBkg: '#16162a',
+      clusterBorder: '#c9a227',
+      edgeLabelBackground: '#0f0f1a',
+      titleColor: '#c9c5bf',
+    },
+  };
+
+  const blocks = Array.from(document.querySelectorAll<HTMLElement>('.mermaid'));
+  blocks.forEach((block) => {
+    block.dataset.mermaidSource = block.textContent ?? '';
+  });
+
+  let rendering = false;
+  async function renderMermaid() {
+    if (!blocks.length || rendering) return;
+    rendering = true;
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'base',
+      securityLevel: 'loose',
+      fontFamily: '"Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif',
+      themeVariables: dark ? themeVariables.dark : themeVariables.light,
+    });
+    for (const block of blocks) {
+      block.removeAttribute('data-processed');
+      block.textContent = block.dataset.mermaidSource ?? '';
+    }
+    try {
+      await mermaid.run({ nodes: blocks });
+    } catch (error) {
+      console.error('[mermaid] 渲染失败:', error);
+    } finally {
+      rendering = false;
+    }
+  }
+
+  renderMermaid();
+  new MutationObserver(() => renderMermaid()).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  });
+</script>
+
 <style>
   .note-page {
     max-width: 96rem;
