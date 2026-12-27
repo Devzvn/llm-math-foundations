@@ -66,7 +66,7 @@ $$
 
 ## 矩阵乘向量
 
-设 $A\in\mathbb{R}^{m\times n}$，$\boldsymbol{x}\in\mathbb{R}^{n}$。矩阵的列数等于向量的维数时，$A\boldsymbol{x}$ 才有定义，结果是一个 $m$ 维向量：
+矩阵乘向量是在做一次变换：吃进一条向量，吐出另一条向量。神经网络的一层对输入做的核心计算，就是这种乘法。设 $A\in\mathbb{R}^{m\times n}$，$\boldsymbol{x}\in\mathbb{R}^{n}$。矩阵的列数等于向量的维数时，$A\boldsymbol{x}$ 才有定义，结果是一个 $m$ 维向量：
 
 $$
 A\boldsymbol{x}\in\mathbb{R}^{m}
@@ -247,7 +247,7 @@ $$
 
 ## 两个矩阵怎样相乘
 
-设：
+矩阵乘法用来把两次变换接成一次。先弄清结果的形状和每个元素怎么算，下一节再看它为什么表示复合变换。设：
 
 $$
 A\in\mathbb{R}^{m\times n},
