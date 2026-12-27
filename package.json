@@ -8,6 +8,8 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "start": "powershell -NoProfile -ExecutionPolicy Bypass -File ./start.ps1",
+    "stop": "powershell -NoProfile -ExecutionPolicy Bypass -File ./stop.ps1",
     "build": "astro build",
     "preview": "astro preview"
   },
